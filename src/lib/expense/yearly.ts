@@ -1,5 +1,5 @@
 import { extent, max } from "d3-array";
-import { axisBottom, axisLeft } from "d3-axis";
+import { axisBottom, axisLeft, axisRight } from "d3-axis";
 import { scaleBand, scaleLinear, type ScaleOrdinal } from "d3-scale";
 import { select } from "d3-selection";
 // Side-effect import: this augments Selection.prototype with .transition(),
@@ -177,7 +177,7 @@ export function renderYearlyExpensesTimeline(
   const id = "#d3-yearly-expense-timeline";
   const MAX_BAR_WIDTH = 40;
   const svg = select(id),
-    margin = { top: 15, right: 30, bottom: 60, left: 40 },
+    margin = { top: 15, right: 40, bottom: 60, left: 40 },
     width =
       document.getElementById(id.substring(1)).parentElement.clientWidth -
       margin.left -
@@ -258,6 +258,7 @@ export function renderYearlyExpensesTimeline(
 
   const xAxis = g.append("g").attr("class", "axis x");
   const yAxis = g.append("g").attr("class", "axis y");
+  const yAxisRight = g.append("g").attr("class", "axis y");
 
   const bars = g.append("g");
 
@@ -284,6 +285,10 @@ export function renderYearlyExpensesTimeline(
       .style("text-anchor", "end");
 
     yAxis.transition(t).call(axisLeft(y).tickSize(-width).tickFormat(formatCurrencyCrude));
+    yAxisRight
+      .attr("transform", "translate(" + width + ",0)")
+      .transition(t)
+      .call(axisRight(y).tickFormat(formatCurrencyCrude));
 
     bars
       .selectAll("g")

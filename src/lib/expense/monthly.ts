@@ -1,5 +1,5 @@
 import { extent, max } from "d3-array";
-import { axisBottom, axisLeft } from "d3-axis";
+import { axisBottom, axisLeft, axisRight } from "d3-axis";
 import { scaleBand, scaleLinear, type ScaleOrdinal } from "d3-scale";
 import { select } from "d3-selection";
 // Side-effect import: this augments Selection.prototype with .transition(),
@@ -164,7 +164,7 @@ export function renderMonthlyExpensesTimeline(
   const timeFormat = "MMM-YYYY";
   const MAX_BAR_WIDTH = rem(40);
   const svg = select(id),
-    margin = { top: rem(15), right: rem(30), bottom: rem(60), left: rem(40) },
+    margin = { top: rem(15), right: rem(40), bottom: rem(60), left: rem(40) },
     width =
       document.getElementById(id.substring(1)).parentElement.clientWidth -
       margin.left -
@@ -276,6 +276,7 @@ export function renderMonthlyExpensesTimeline(
 
   const xAxis = g.append("g").attr("class", "axis x");
   const yAxis = g.append("g").attr("class", "axis y");
+  const yAxisRight = g.append("g").attr("class", "axis y");
 
   const bars = g.append("g");
   const line1 = g
@@ -323,6 +324,10 @@ export function renderMonthlyExpensesTimeline(
       .style("text-anchor", "end");
 
     yAxis.transition(t).call(axisLeft(y).tickSize(-width).tickFormat(formatCurrencyCrude));
+    yAxisRight
+      .attr("transform", "translate(" + width + ",0)")
+      .transition(t)
+      .call(axisRight(y).tickFormat(formatCurrencyCrude));
 
     const path = line<Point>()
       .curve(curveStepAfter)
