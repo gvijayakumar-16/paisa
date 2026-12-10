@@ -151,3 +151,21 @@ export function renderInvestmentHoldingsBreakdown(
 // Stocks are the Assets:Stocks:* accounts; each stock is the account below that.
 export const isStockPosting = (p: Posting) => /^stocks?$/i.test(secondName(p.account));
 export const stockName = (p: Posting) => p.account.split(":").slice(2).join(":") || p.account;
+
+// Only these asset classes are analysed on the Investments pages.
+const TRACKED_ACCOUNTS = [
+  "Assets:MutualFund",
+  "Assets:Stocks",
+  "Assets:Metal",
+  "Assets:Debt:Bonds"
+];
+export function onlyTrackedInvestments(grouped: Record<string, Posting[]>) {
+  return _.pickBy(
+    _.mapValues(grouped, (ps) =>
+      ps.filter((p) =>
+        TRACKED_ACCOUNTS.some((a) => p.account == a || p.account.startsWith(a + ":"))
+      )
+    ),
+    (ps) => ps.length > 0
+  );
+}

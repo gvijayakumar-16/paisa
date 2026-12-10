@@ -9,6 +9,7 @@
     loadInvestmentPrices,
     renderInvestmentHoldingsBreakdown,
     isStockPosting,
+    onlyTrackedInvestments,
     stockName
   } from "$lib/investment_breakdown";
   import { renderCurrentExpensesBreakdown, colorScale } from "$lib/expense/monthly";
@@ -52,6 +53,7 @@
     ({
       month_wise: { investments: grouped }
     } = await ajax("/api/expense"));
+    grouped = onlyTrackedInvestments(grouped);
 
     const all = _.flatten(_.values(grouped));
     setAllowedDateRange(_.map(all, (e) => e.date));

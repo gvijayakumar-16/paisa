@@ -16,6 +16,7 @@
     loadInvestmentPrices,
     renderInvestmentHoldingsBreakdown,
     isStockPosting,
+    onlyTrackedInvestments,
     stockName
   } from "$lib/investment_breakdown";
   import { renderCurrentExpensesBreakdown } from "$lib/expense/yearly";
@@ -64,6 +65,7 @@
     ({
       year_wise: { investments: grouped }
     } = await ajax("/api/expense"));
+    grouped = onlyTrackedInvestments(grouped);
 
     const all = _.flatten(_.values(grouped));
     const [start, end] = extent(_.map(all, (e) => e.date));
