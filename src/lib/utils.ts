@@ -576,6 +576,9 @@ export function ajax(route: "/api/ledger"): Promise<{ postings: Posting[] }>;
 export function ajax(
   route: "/api/assets/balance"
 ): Promise<{ asset_breakdowns: Record<string, AssetBreakdown> }>;
+export function ajax(
+  route: "/api/assets/stocks_by_file"
+): Promise<{ asset_breakdowns: Record<string, AssetBreakdown> }>;
 export function ajax(route: "/api/liabilities/repayment"): Promise<{ repayments: Posting[] }>;
 export function ajax(
   route: "/api/liabilities/balance"

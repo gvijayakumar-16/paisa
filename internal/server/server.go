@@ -122,6 +122,10 @@ func Build(db *gorm.DB, enableCompression bool) *gin.Engine {
 		c.JSON(200, assets.GetBalance(db))
 	})
 
+	router.GET("/api/assets/stocks_by_file", func(c *gin.Context) {
+		c.JSON(200, assets.GetStocksByFile(db))
+	})
+
 	router.GET("/api/investment", func(c *gin.Context) {
 		c.JSON(200, GetInvestment(db))
 	})

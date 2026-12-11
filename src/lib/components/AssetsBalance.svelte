@@ -14,12 +14,13 @@
 
   export let breakdowns: Record<string, AssetBreakdown>;
   export let indent = true;
+  export let accountFormatter: ColumnDefinition["formatter"] = undefined;
 
   const columns: ColumnDefinition[] = [
     {
       title: "Account",
       field: "group",
-      formatter: indent ? indendedAssetAccountName : accountName,
+      formatter: accountFormatter || (indent ? indendedAssetAccountName : accountName),
       frozen: true
     },
     {

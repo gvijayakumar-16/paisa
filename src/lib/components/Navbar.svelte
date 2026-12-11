@@ -85,7 +85,8 @@
       href: "/investments",
       children: [
         { label: "Monthly", href: "/monthly", monthPicker: true },
-        { label: "Yearly", href: "/yearly", financialYearPicker: true }
+        { label: "Yearly", href: "/yearly", financialYearPicker: true },
+        { label: "Stocks", href: "/stocks" }
       ]
     },
     {
